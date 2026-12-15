@@ -1,22 +1,40 @@
-# sbi-ttb-json
+# SBI TT buying rates
 
-Builds machine-readable JSON from SBI TT historical PDFs published in:
-`skbly7/sbi-tt-rates-historical`.
+Downloads the current forex rate PDF **directly from SBI**, validates it, and
+publishes dated JSON consumed by the FX worker. Routine refreshes do not depend
+on the third-party historical PDF scraper or the GitHub tree API.
 
 ## Output
 
-- `data/by-date/YYYY-MM-DD.json`: per-date TT buying rates by currency
+- `data/by-date/YYYY-MM-DD.json`: dated TT buying rates with SBI source URL and publication time
 - `data/currency/<CUR>.json`: per-currency time series used by `fx-worker`
 - `data/latest.json`: latest known rate per currency
+- `data/pdf/YYYY-MM-DD.pdf`: validated source PDF for each direct scrape date
 
 ## Local run
 
-1. Install `pdftotext` (Poppler).
-   - macOS: `brew install poppler`
-2. Build incrementally:
-   - `MODE=incremental node scripts/build-dataset.mjs`
-3. Full rebuild:
-   - `MODE=full node scripts/build-dataset.mjs`
+Install Node.js 22+, `curl`, and Poppler (`brew install poppler` on macOS or
+`apt-get install poppler-utils` on Ubuntu), then run:
+
+```sh
+npm test
+npm run build
+```
+
+The download uses a browser user agent, HTTPS, bounded timeouts and retries.
+HTTP errors, HTML responses, malformed tables, missing USD/THB rates, or a
+publication date older than seven days fail the job without publishing new rates.
+Dates and times come from the PDF itself, including weekends and holidays.
+An older publication cannot replace newer data. Per-100 currency quotes are
+normalized to INR per unit.
+
+Existing historical data is retained. Today's PDF cannot recover missing past
+dates; no rates are fabricated for those gaps.
+
+## Historical recovery only
+
+The manual backfill workflow and `npm run backfill` retain the legacy archive
+importer for historical recovery. They are not used by routine refreshes.
 
 Optional env vars:
 
@@ -27,5 +45,5 @@ Optional env vars:
 
 ## GitHub Actions
 
-- `daily.yml`: scheduled incremental refresh at 20:30 IST (`15:00 UTC`)
+- `daily.yml`: direct SBI refresh at 04:17, 08:17, 12:17 and 16:17 UTC, or manually dispatched; failed scrapes fail the job
 - `backfill.yml`: manual full backfill

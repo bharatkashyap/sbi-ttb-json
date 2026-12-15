@@ -1,0 +1,47 @@
+                                        STATE BANK OF INDIA - FOREX CARD RATES                                         Date        15-12-2026
+                                                                                                                       Time         12:35 PM
+                   CARD RATES FOR TRANSACTIONS BETWEEN Rs. 10 LAKHS AND Rs. 20 LAKHS. (To be used as reference rates)
+                                                                                        FOREX TRAVEL   FOREX TRAVEL
+                                      TT BUY       TT SELL       BILL BUY   BILL SELL                                 CN BUY        CN SELL
+               CURRENCY                                                                   CARD BUY       CARD SELL
+
+UNITED STATES DOLLAR      USD/INR       91.73        92.58         91.66      92.75           91.66          92.75       90.6             93.1
+UAE DIRHAM                AED/INR       24.48        25.73         24.46      25.78           24.46          25.78       23.8           26.15
+AUSTRALIAN DOLLAR         AUD/INR       58.32        60.57         58.28      60.68           58.28          60.68     56.15                  63
+BANGLADESHI TAKA          BDT/INR              0             0          0           0              0              0      0.58             0.78
+BAHRAINI DINAR            BHD/INR       230.6      258.53         230.42         259         230.42            259    224.25            262.4
+CANADIAN DOLLAR           CAD/INR       63.11        64.59         63.07      64.71           63.07          64.71       60.1           67.15
+SWISS FRANC               CHF/INR      104.41      107.84         104.33     108.04          104.33         108.04     99.45           112.15
+CHINESE YUAN              CNY/INR              0             0     13.62      13.99                0              0            0                0
+DANISH KRONER             DKK/INR       13.12        13.34         13.11      13.36           13.11          13.36       12.5           13.85
+EURO                      EUR/INR       97.58      100.15           97.5     100.34             97.5        100.34       96.1           100.7
+GREAT BRITAIN POUND       GBP/INR       116.9      119.65         116.81     119.87          116.81         119.87    115.15           120.85
+HONG KONG DOLLAR          HKD/INR       11.67        11.85         11.66      11.88           11.66          11.88       11.1             12.3
+JAPANESE YEN              JPY/INR        56.3        57.54         56.26      57.64           56.26          57.64     53.65            59.85
+KENYAN SHILLING           KES/INR              0             0          0           0              0              0            0                0
+KOREAN WON                KRW/INR              0             0        6.7       7.06               0              0            0                0
+KUWAITI DINAR             KWD/INR      290.03      305.65         289.81     306.21          289.81         306.21    282.05           310.25
+SRILANKAN RUPEE           LKR/INR              0             0      0.25        0.29               0              0            0                0
+MALAYSIAN RINGGIT         MYR/INR              0             0     21.79      22.07                0              0    20.75              23.2
+NORWEGIAN KRONER          NOK/INR        9.09         9.23          9.09        9.24            9.09          9.24       8.65                 9.6
+NEW ZEALAND DOLLAR        NZD/INR       48.21        50.33         48.17      50.42           48.17          50.42       45.9           52.35
+OMANI RIYAL               OMR/INR      233.05      246.59         232.87     247.05          232.87         247.05    226.65            250.3
+PAKISTANI RUPEE           PKR/INR              0             0          0           0              0              0       0.3             0.36
+QATARI RIAL               QAR/INR       23.67        26.83         23.65      26.88           23.65          26.88        23            27.25
+RUBLE                     RUB/INR              0             0          0           0              0              0            0                0
+SAUDI ARABIAN RIYAL       SAR/INR       23.25        25.92         23.23      25.97           23.23          25.97     23.36            25.35
+SWEDISH KRONA             SEK/INR        8.68          8.8          8.67        8.82            8.67          8.82       8.25             9.15
+SINGAPORE DOLLAR          SGD/INR       69.98        71.73         69.93      71.86           69.93          71.86     66.65              74.6
+THAI BAHT                 THB/INR         260          278           265         279            265            279       250              290
+TURKISH LIRA              TRY/INR              0             0      1.75        1.85               0              0            0                0
+SOUTH AFRICAN RAND        ZAR/INR        5.11         5.38          5.11        5.39            5.11          5.39        4.9                 5.5
+Note:
+1. For transactions of value less than Rs. 10 lakhs, please contact the nearest branch of SBI.
+2. For transactions of value more than Rs. 20 lakhs, please contact Forex handling branch of SBI.
+3. JAPANESE YEN (JPY) ,THAI BAHT (THB) & KOREAN WON (KRW) are quoted in terms of 100 fc units.
+4. Above card rates are for foreign currency conversion to INR.
+5. Card rates mentioned above are indicative and are subject to change based on market volatility. The final rates
+applicable will be the card rates prevailing at the time of debit/credit to customer account.
+6. The rates of Korean Won (KRW) and Turkish Lira(TRY) are for publication purpose only.
+                                                                                                                                   PAGE 1/1
+
