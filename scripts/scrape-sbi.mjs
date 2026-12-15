@@ -14,7 +14,7 @@ export function validatePdf(bytes) {
   }
 }
 
-export function parseSbiText(text, now = new Date()) {
+export function parseSbiText(text, now = new Date(), { historical = false } = {}) {
   if (!/STATE BANK OF INDIA\s*-\s*FOREX CARD RATES/i.test(text) || !/TT\s+BUY/i.test(text)) {
     throw new Error("Unrecognized SBI rate table");
   }
@@ -30,7 +30,7 @@ export function parseSbiText(text, now = new Date()) {
     timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
   }).format(now);
   const ageDays = (Date.parse(`${today}T00:00:00Z`) - published) / 86400000;
-  if (ageDays < 0 || ageDays > 7) throw new Error(`SBI publication date is outside the last seven days: ${date}`);
+  if (ageDays < 0 || (!historical && ageDays > 7)) throw new Error(`SBI publication date is outside the last seven days: ${date}`);
   const clock = text.match(/\bTime\s*:?\s*(\d{1,2}):(\d{2})\s*(AM|PM)\b/i);
   if (!clock || Number(clock[1]) < 1 || Number(clock[1]) > 12 || Number(clock[2]) > 59) {
     throw new Error("SBI PDF has no valid publication time");
@@ -61,7 +61,7 @@ function writeJson(file, value) {
   fs.renameSync(`${file}.tmp`, file);
 }
 
-export function updateDataset(root, entry, pdf) {
+export function updateDataset(root, entry, pdf, { historical = false } = {}) {
   const dataDir = path.join(root, "data");
   const byDateDir = path.join(dataDir, "by-date");
   const documents = new Map();
@@ -72,7 +72,7 @@ export function updateDataset(root, entry, pdf) {
   }
   const latestDate = [...documents.keys()].sort().at(-1);
   const previous = documents.get(entry.date);
-  if ((latestDate && entry.date < latestDate) || (previous?.publicationMinute > entry.publicationMinute)) {
+  if ((!historical && latestDate && entry.date < latestDate) || (previous?.publicationMinute > entry.publicationMinute)) {
     throw new Error("SBI returned an older publication; existing data was not changed");
   }
   documents.set(entry.date, entry);

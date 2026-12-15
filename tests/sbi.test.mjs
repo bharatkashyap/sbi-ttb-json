@@ -32,6 +32,8 @@ test("rejects missing, malformed, future and stale publication dates", () => {
   assert.throws(() => parseSbiText(text, new Date("2026-12-14T12:00:00Z")), /seven days/);
   assert.throws(() => parseSbiText(text, new Date("2026-12-23T12:00:00Z")), /seven days/);
   assert.equal(parseSbiText(text, new Date("2026-12-22T12:00:00Z")).date, "2026-12-15");
+  assert.equal(parseSbiText(text, new Date("2027-01-15T12:00:00Z"), { historical: true }).date, "2026-12-15");
+  assert.throws(() => parseSbiText(text, new Date("2026-12-14T12:00:00Z"), { historical: true }), /seven days/);
 });
 
 test("rejects table layout changes and incomplete or duplicate currency rows", () => {
@@ -61,6 +63,9 @@ test("keeps historical data and worker-compatible indexes; refuses older publica
     assert.throws(() => updateDataset(root, { ...entry, date: "2026-12-14" }, pdf), /older publication/);
     assert.throws(() => updateDataset(root, { ...entry, publicationMinute: 60 }, pdf), /older publication/);
     assert.deepEqual(fs.readFileSync(path.join(root, "data/latest.json")), latestBefore);
+    updateDataset(root, { ...entry, date: "2026-12-08" }, pdf, { historical: true });
+    assert.deepEqual(read("latest.json").USD, { date: "2026-12-15", rate: 91.73 });
+    assert.deepEqual(read("currency/USD.json").map(row => row.date), ["2026-12-07", "2026-12-08", "2026-12-15"]);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

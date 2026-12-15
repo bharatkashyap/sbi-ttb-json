@@ -33,6 +33,19 @@ dates; no rates are fabricated for those gaps.
 
 ## Historical recovery only
 
+For a one-time recovery from original SBI PDFs, download them into a local
+directory and run:
+
+```sh
+node scripts/import-sbi-history.mjs <pdf-directory> <https-archive-base-url>
+```
+
+This validates every PDF and table before writing, uses each PDF's printed date
+and latest publication time, and refuses to overwrite an existing date. Archived
+PDFs, their SHA-256 checksums and retrieval URLs are retained for provenance.
+It adds no scheduled dependency on the archive. Non-publishing days have no
+invented rate row.
+
 The manual backfill workflow and `npm run backfill` retain the legacy archive
 importer for historical recovery. They are not used by routine refreshes.
 
